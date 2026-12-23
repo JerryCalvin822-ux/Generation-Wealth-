@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14251d">
+  <meta name="description" content="Free, practical financial education for the next generation. Learn money, credit, investing, taxes and adult-life skills.">
+  <title>Generation Wealth — Your future starts here</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Generation Wealth home">GENERATION <span>WEALTH</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      <button class="nav-link active" data-view="home">Home</button>
+      <button class="nav-link" data-view="learn">Learn</button>
+      <button class="nav-link" data-view="practice">Practice</button>
+      <button class="nav-link" data-view="tools">Tools</button>
+      <button class="nav-link" data-view="about">About</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </header>
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+    <button class="nav-link active" data-view="home">Home</button>
+    <button class="nav-link" data-view="learn">Learn</button>
+    <button class="nav-link" data-view="practice">Practice</button>
+    <button class="nav-link" data-view="tools">Tools</button>
+    <button class="nav-link" data-view="about">About</button>
+  </nav>
+
+  <main id="app">
+    <section class="view active" id="home">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">FINANCIAL EDUCATION FOR AGES 16–25</span>
+          <h1>Your future starts with what you <em>learn today.</em></h1>
+          <p>Money, credit, investing and the real-life skills school often skips. Start wherever you are. Build confidence one lesson at a time.</p>
+          <div class="hero-actions">
+            <button class="btn btn-light" data-go="learn">Start learning <span>→</span></button>
+            <button class="btn btn-outline-light" data-go="practice">Try the simulator</button>
+          </div>
+          <div class="free-note">✳ Always free to learn. No financial experience required.</div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="coin coin-main">$</div><div class="coin coin-small">↗</div>
+          <div class="art-card"><span>YOUR KNOWLEDGE</span><strong>Grows<br>with you.</strong><div class="art-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+      </div>
+
+      <div class="section intro-section">
+        <div><span class="eyebrow dark">THE EVERYDAY MONEY PLAYBOOK</span><h2>Learn the things that matter in real life.</h2></div>
+        <p class="section-lead">No complicated language. No judgment. Just practical skills you can use when you get your first paycheck, apply for credit, start investing or move into your own place.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon mint">＄</div><span class="card-kicker">01 / MONEY</span><h3>Make your money work</h3><p>Build a budget, understand paychecks, save for goals and get ahead of bills.</p><button class="text-button" data-go="learn">Explore money basics →</button></article>
+        <article class="feature-card"><div class="feature-icon peach">▤</div><span class="card-kicker">02 / CREDIT</span><h3>Understand your credit</h3><p>Learn credit scores, credit cards, interest, loans and how borrowing really works.</p><button class="text-button" data-go="learn">Explore credit →</button></article>
+        <article class="feature-card"><div class="feature-icon lilac">↗</div><span class="card-kicker">03 / INVESTING</span><h3>Learn how investing works</h3><p>Understand stocks, funds, risk, diversification and the power of long-term thinking.</p><button class="text-button" data-go="practice">Practice safely →</button></article>
+        <article class="feature-card"><div class="feature-icon yellow">⌂</div><span class="card-kicker">04 / ADULTING</span><h3>Navigate the real world</h3><p>Get comfortable with taxes, insurance, renting, buying a car and planning ahead.</p><button class="text-button" data-go="learn">Explore life skills →</button></article>
+      </div>
+
+      <section class="progress-panel">
+        <div><span class="eyebrow dark">YOUR JOURNEY</span><h2>Small lessons. Real progress.</h2><p>Pick a topic, learn at your own pace and check your understanding as you go.</p></div>
+        <div class="progress-stat"><strong id="homeProgress">0%</strong><span>starter path completed</span><div class="progress-track"><i id="homeProgressBar"></i></div><button class="text-button" data-go="learn">Continue learning →</button></div>
+      </section>
+      <p class="disclaimer">Generation Wealth provides general educational information, not personalized financial, investment, tax or legal advice. Investments involve risk, including possible loss of principal.</p>
+    </section>
+
+    <section class="view" id="learn">
+      <div class="page-heading"><span class="eyebrow dark">THE LEARNING HUB</span><h1>Build your money knowledge.</h1><p>Short, beginner-friendly lessons. Learn a concept, then test what you understood.</p></div>
+      <div class="learning-summary"><div><strong id="lessonCount">0 / 5</strong><span>lessons completed</span></div><div class="progress-track"><i id="learnProgressBar"></i></div></div>
+      <div id="lessonList" class="lesson-list"></div>
+      <div id="lessonDetail" class="lesson-detail hidden"></div>
+    </section>
+
+    <section class="view" id="practice">
+      <div class="page-heading"><span class="eyebrow dark">LEARN BY DOING</span><h1>Practice before it counts.</h1><p>Try financial decisions in a safe simulation. The money here is pretend—no accounts or real trades.</p></div>
+      <div class="practice-grid">
+        <article class="tool-panel simulator">
+          <span class="panel-tag">LIFE SIMULATOR / DEMO</span><h2>Your first month on your own</h2><p>You have a pretend take-home paycheck. Make choices and watch your available money change.</p>
+          <div class="sim-balance"><span>AVAILABLE CASH</span><strong id="simBalance">$2,800</strong><small>Starting monthly take-home pay</small></div>
+          <div class="sim-actions">
+            <button class="sim-action" data-cost="1200"><span><b>Housing & utilities</b><small>Rent, power, water and internet</small></span><strong>−$1,200</strong></button>
+            <button class="sim-action" data-cost="350"><span><b>Groceries</b><small>Food and household essentials</small></span><strong>−$350</strong></button>
+            <button class="sim-action" data-cost="250"><span><b>Transportation</b><small>Fuel, bus fare or basic upkeep</small></span><strong>−$250</strong></button>
+            <button class="sim-action" data-cost="200"><span><b>Emergency savings</b><small>Move money into your savings goal</small></span><strong>−$200</strong></button>
+          </div>
+          <div class="sim-footer"><span id="simSpent">Spent / saved: $0</span><button class="text-button" id="resetSim">Reset simulation ↻</button></div>
+          <p class="small-note">This simplified example is not a recommended budget. Real expenses vary by person and location.</p>
+        </article>
+        <article class="tool-panel market-panel">
+          <span class="panel-tag">INVESTING / COMING SOON</span><div class="market-graphic">↗</div><h2>Virtual stock market</h2><p>Learn what stocks and funds are, practice researching companies and understand how market prices move—without risking real money.</p><div class="coming-pill">IN DEVELOPMENT</div><p class="small-note">We will use delayed or sample data and clearly label simulations. No brokerage connection or real-money trading.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="view" id="tools">
+      <div class="page-heading"><span class="eyebrow dark">THE MONEY TOOLBOX</span><h1>Make the numbers make sense.</h1><p>Simple calculators to help you explore everyday financial concepts.</p></div>
+      <div class="tools-grid">
+        <article class="tool-panel">
+          <span class="panel-tag">01 / BUDGETING</span><h2>Monthly budget snapshot</h2><p>See what remains after your essentials.</p>
+          <label for="income">Monthly take-home pay ($)</label><input id="income" type="number" min="0" value="2800">
+          <label for="expenses">Monthly bills and essentials ($)</label><input id="expenses" type="number" min="0" value="1750">
+          <div class="result-box"><span>LEFT AFTER ESSENTIALS</span><strong id="budgetResult">$1,050</strong><small>Before flexible spending, extra debt payments and savings goals.</small></div>
+        </article>
+        <article class="tool-panel">
+          <span class="panel-tag">02 / LONG-TERM SAVING</span><h2>Compound growth calculator</h2><p>Explore how regular contributions and time can affect hypothetical growth.</p>
+          <label for="starting">Starting amount ($)</label><input id="starting" type="number" min="0" value="1000">
+          <label for="contribution">Monthly contribution ($)</label><input id="contribution" type="number" min="0" value="50">
+          <div class="input-row"><div><label for="years">Years</label><input id="years" type="number" min="0" max="60" value="10"></div><div><label for="returnRate">Assumed annual return (%)</label><input id="returnRate" type="number" min="0" max="30" step=".1" value="7"></div></div>
+          <div class="result-box"><span>ILLUSTRATIVE FUTURE VALUE</span><strong id="growthResult">$10,700</strong><small id="growthNote">Hypothetical estimate. Returns are not guaranteed.</small></div>
+        </article>
+      </div>
+      <p class="disclaimer">These calculators are simplified educational estimates. They do not account for every tax, fee, inflation effect or individual circumstance, and they are not guarantees.</p>
+    </section>
+
+    <section class="view" id="about">
+      <div class="page-heading"><span class="eyebrow dark">WHY WE EXIST</span><h1>Life doesn't come with an instruction manual.</h1><p>But learning how money and everyday systems work should be easier to access.</p></div>
+      <div class="about-card"><h2>Our mission</h2><p>Generation Wealth is being built to make practical financial education approachable for young adults. We want to explain the basics clearly, encourage thoughtful questions and give people a safe place to practice.</p><p>We believe financial confidence starts with understanding—not with having a lot of money.</p></div>
+      <div class="about-values"><div><b>Accessible</b><span>Free core education, designed for beginners.</span></div><div><b>Practical</b><span>Examples and tools tied to real-life decisions.</span></div><div><b>Responsible</b><span>Clear risk explanations and no promises of quick wealth.</span></div></div>
+      <div class="about-card"><h2>Important note</h2><p>Generation Wealth is an educational project, not a bank, broker, lender, tax preparer or financial adviser. Content is general information and may not reflect the rules in every country or state. For decisions involving real money, verify details with qualified sources and consider speaking with a trusted professional.</p><p>For visitors under 18, involve a trusted adult before opening financial accounts, borrowing money or making investment decisions.</p></div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#home">GENERATION <span>WEALTH</span></a><span>Learn today. Build tomorrow.</span><span>© <span id="year"></span> Generation Wealth</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
